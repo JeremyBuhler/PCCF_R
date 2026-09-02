@@ -1,38 +1,60 @@
-<!-- .slide: data-transition="none-in none-out" -->
-## PCCF+ R Program 
-<br/><br/>
-  
-**Author/Institution**  
-email@address.ca <!-- .element style="color:lightblue" --> 
-
+## How to run the PCCF+ with R
 
 ---
 
-<!-- .slide: data-transition="none-in none-out" -->
-### Steps 
-1. Download PCCF+ files
+The Postal Code Conversion File Plus+ (PCCF+) links Canadian Postal Codes to Statistics Canada standard geographic areas 
+<br/><br/>
+
+This guide is for the R version and assumes you have R and RStudio installed<!-- .element: class="small" -->
+
+---
+
+<!-- .slide: data-transition="slide-in none-out" -->
+### Process overview
+1. Assemble your files
 3. Modify PCCF+ R script
 4. Run PCCF+ R script
-
 
 
 ---
 
 <!-- .slide: data-background="green" data-transition="none-in slide-out" -->
-## 1. Download PCCF+ files 
+## 1. Assemble your files 
 
 
 ---
 
-<!-- .slide: data-transition="none-in slide-out -->
+Download the PCCF+ files (if they are zipped, you must unzip them). The files and directories will look similar to this:
 
-Find desired PCCF+ at <https://odesi.ca>
+![Unzipped PCCF+ directories and files](images/pccf_file_list.png)
+
+<br/><br/>
+Remember the path of the directory with these PCCF+ files, you will refer to it later<!-- .element: class="small" -->
+
+
+---
+<!-- .slide: data-transition="slide-in none-out" -->
+
+Create a CSV input file from your own data. This file should have only two columns with headers:
+
+- `PCODE` - postal codes without spaces
+- `ID` - record ID (max. 15 characters) 
+
+![Input file sample](images/input_file_sample.png)
+
+<br/>
+
+If multiple records have the same postal code, include a line for each record<!-- .element: class="small" -->
 
 
 ---
 
-<!-- .slide: data-transition="none-out -->
-... 
+Save your CSV input file to the "sample" directory provided with the PCCF+ files
+
+![Input file location](images/input_file_location.png)
+
+<br/><br/>
+In this guide the data file is saved as "sample/my_input_file.csv", but you may choose a different directory and file name<!-- .element: class="small" -->
 
 
 ---
@@ -40,22 +62,29 @@ Find desired PCCF+ at <https://odesi.ca>
 <!-- .slide: data-background="green" data-transition="none-in slide-out" -->
 ## 2. Modify PCCF+ R script
 
+
 ---
 
-Open your copy of the PCCF+ R script in RStudio, then update the script as shown in the next slides
+Open the "PCCFplus_8D.R" file in RStudio. You will change several lines in this script to align with your project. 
+
+![R script location](images/r_script_location.png)
+
+The R script file name changes depending on the PCCF+ version (8C, 8D). PCCF+ versions before 8C do not have R scripts and must be run with SAS<!-- .element: class="small" -->
+
 
 ---
 
 <div class="r-stack">
 	  <p class="fragment fade-out" data-fragment-index="1">This is the script as downloaded</p>
-	  <p class="fragment fade-in-then-out" data-fragment-index="1">Set <em>installDir</em> to the full path of your project directory</p>
-	  <p class="fragment fade-in-then-out" data-fragment-index="2">Set <em>inData</em> to the directory of your dataset</p>
-	  <p class="fragment fade-in-then-out" data-fragment-index="3">Set <em>inFile</em> to the name of your dataset (without file extension)</p>
-	  <p class="fragment" data-fragment-index="4">Set <em>outData</em> (the output directory path) and <em>outName</em> (the output file name, without extension)</p>
+	  <p class="fragment fade-in-then-out" data-fragment-index="1">Set <em>installDir</em> to the full path of the directory with the PCCF+ files</p>
+	  <p class="fragment fade-in-then-out" data-fragment-index="2">Set <em>inData</em> to the full path of the directory with your input file</p>
+	  <p class="fragment fade-in-then-out" data-fragment-index="3">Set <em>inFile</em> to the name of your input file (without file extension)</p>
+	  <p class="fragment fade-in-then-out" data-fragment-index="4">Set <em>outData</em> (the output directory path) and <em>outName</em> (the output file name, without extension)</p>
+	  <p class="fragment" data-fragment-index="5">The default geocoding is residential. If your postal codes represent institutions (e.g. hospitals, nursing homes), set <em>codeVersion</em> to "1"</p>
 	</div>
 
-
-<pre><code data-trim data-noescape data-line-numbers="|44|53|55|77-78" data-fragment-index="1">
+<pre><code data-trim data-noescape data-line-numbers="|45|54|56|78-79|97" data-fragment-index="1">
+#   
 # PCCF+ Version 8D
 # 
 # R routine for automated geographic coding from postal codes using the Postal Code Conversion
@@ -225,19 +254,31 @@ buildKeepStatement()
 source(paste0(installDir, "/DATA_R/PCCFplus_8D_do_not_edit.R"))
 </pre></code>
 
+---
+
+<!-- .slide: data-transition="slide-in none-out" -->
+
+After saving these changes you are ready to run the PCCF+ against your own list of postal codes
 
 
 ---
 
-Slides can go forward, or extra content can be down below
+<!-- .slide: data-background="green" data-transition="none-in slide-out" -->
+## 3. Run PCCF+ R script
 
---
-
-Like this
 
 ---
 
-End of sample
+In RStudio, select the entire "PCCFplus_8D.R" script (Ctrl+A), then click the "Run" button
+
+![Run R script in RStudio](images/rstudio_run_script.png)
+
 
 ---
+
+If the script runs successfully you will find output files in the directory you specified earlier:
+
+![List of output files](images/output_files.png)
+
+If the script fails, consult the error messages in R to troubleshoot<!-- .element: class="small" -->
 
